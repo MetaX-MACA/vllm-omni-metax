@@ -31,6 +31,6 @@ __all__ = [
     "apply_sdpa_min_mask_patch",
     "apply_metax_qwen3_tts_runtime_patches",
     "apply_wan_sync_patch",
-    "use_current_stream_for_runner_init"
+    "use_current_stream_for_runner_init",
     "apply_voxcpm2_tokenizer_patch",
 ]
