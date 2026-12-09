@@ -16,6 +16,9 @@ from vllm_omni_metax.patches.stream_patch import (
     use_current_stream_for_runner_init,
 )
 from vllm_omni_metax.patches.wan_sync_patch import apply_wan_sync_patch
+from vllm_omni_metax.patches.voxcpm2_tokenizer_patch import (
+    apply_voxcpm2_tokenizer_patch,
+)
 
 __all__ = [
     "apply_code_predictor_patch",
@@ -29,4 +32,5 @@ __all__ = [
     "apply_metax_qwen3_tts_runtime_patches",
     "apply_wan_sync_patch",
     "use_current_stream_for_runner_init",
+    "apply_voxcpm2_tokenizer_patch",
 ]
