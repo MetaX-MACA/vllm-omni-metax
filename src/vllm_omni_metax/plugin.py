@@ -149,6 +149,17 @@ def _apply_metax_patches() -> None:
     except Exception:
         logger.warning("Failed to apply sdpa mask clamp patch.", exc_info=True)
 
+    # 4.8. fix the voxcpm2 tokenizer bug
+    try:
+        from vllm_omni_metax.patches import apply_voxcpm2_tokenizer_patch
+
+        apply_voxcpm2_tokenizer_patch()
+    except Exception:
+        logger.warning(
+            "Failed to apply VoxCPM2 tokenizer patch.",
+            exc_info=True,
+        )
+
     # Deploy resolution patch may have been deferred because
     # config_factory was still initialising during platform detection.
     # Retry after a short delay so the import call stack can unwind.
