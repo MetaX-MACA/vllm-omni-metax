@@ -26,6 +26,7 @@ vllm-omni is still initialising.
 from __future__ import annotations
 
 import logging
+import os
 import threading
 
 logger = logging.getLogger(__name__)
@@ -135,5 +136,13 @@ def apply_h3_sync_patch() -> None:
     _wrap_forward_trim_and_sync(MiniMaxH3Pipeline)
     _wrap_encode_image_rank_local(MiniMaxH3VideoVAE)
     _wrap_encode_video_rank_local(MiniMaxH3VideoVAE)
+    if os.getenv("VLLM_OMNI_METAX_ENABLE_H3_VSA") == "1":
+        try:
+            from .h3_vsa_patch import apply_h3_vsa_patch
+
+            apply_h3_vsa_patch()
+        except (ImportError, AttributeError):
+            logger.warning("Optional H3 VSA integration unavailable, retaining original routing.", exc_info=True)
+
     _PATCHED = True
     logger.info("MiniMax-H3 MetaX minimal patches applied.")
