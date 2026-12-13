@@ -65,6 +65,8 @@ PY
 
 ## Optional environment controls
 
+- `VLLM_OMNI_METAX_ENABLE_H3_VSA=1`: opt in to the
+  [native H3 block-sparse attention path](docs/user_guide/h3_vsa.md).
 - `VLLM_OMNI_METAX_FORCE=1`: force-enable this plugin if MetaX detection is flaky.
 - `VLLM_OMNI_METAX_DISABLE=1`: disable this plugin.
 - `VLLM_OMNI_METAX_DISABLE_PATCHES=1`: skip the runtime monkey-patches.
